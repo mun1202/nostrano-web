@@ -7,10 +7,10 @@ import {
   accettaRichieste, dataEstesa, esc, fasce, fasceTesto, giorniA, giornoDellaData, giornoRitiro, gruppoRichiesta, icona,
   istanteEsteso, maiuscola, nomeRiga, oraDi, prezzo, quantita, richiestaInBreve, richiesteDi, siPuoAnnullare,
   statoRichiesta,
-} from './comune.js?v=b28fbe894d'
-import { barra, foglio, mostraErrore, pagina } from './browser.js?v=b28fbe894d'
-import { account, mieRichieste, segnaViste, sessioneSito } from './accedi.js?v=b28fbe894d'
-import { suggerisci } from './suggerisci.js?v=b28fbe894d'
+} from './comune.js?v=dcc5d4b777'
+import { barra, foglio, mostraErrore, pagina } from './browser.js?v=dcc5d4b777'
+import { account, mieRichieste, segnaViste, sessioneSito } from './accedi.js?v=dcc5d4b777'
+import { suggerisci } from './suggerisci.js?v=dcc5d4b777'
 
 const { dati, c } = pagina('../')
 const T = c.T

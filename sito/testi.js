@@ -238,6 +238,9 @@ const it = {
   // "Chiedi il tuo link", dalla pagina per i produttori: lo stesso pannello, scritto per il produttore.
   chiediLink: 'Chiedi il tuo link',
   chiediLinkTesto: 'Ti sentiamo per conoscerci, poi ti mandiamo su WhatsApp il link personale del tuo maso. Senza quel link nessuno può modificare la scheda.',
+  // Arrivando da una scheda non verificata («È il tuo maso?»).
+  rivendicaTitolo: 'Rivendica la tua scheda',
+  rivendicaTesto: (scheda) => `La scheda è «${scheda}». Ti sentiamo per conoscerci, poi ti mandiamo su WhatsApp il link personale per completarla.`,
   cosaVendi: 'Cosa vendi?',
   numeroWhatsApp: 'Numero WhatsApp',
   numeroWhatsAppNota: 'Lo usiamo solo per sentirti e mandarti il link.',
@@ -662,6 +665,8 @@ const de = {
   grazieSuggerimentoTesto: 'Wir veröffentlichen ihn nur mit Zustimmung des Betriebs.',
   chiediLink: 'Frag nach deinem Link',
   chiediLinkTesto: 'Wir melden uns, um dich kennenzulernen, und schicken dir dann auf WhatsApp den persönlichen Link deines Hofs. Ohne diesen Link kann niemand das Profil ändern.',
+  rivendicaTitolo: 'Übernimm dein Profil',
+  rivendicaTesto: (scheda) => `Es geht um das Profil „${scheda}“. Wir melden uns, um dich kennenzulernen, und schicken dir dann auf WhatsApp den persönlichen Link, um es zu vervollständigen.`,
   cosaVendi: 'Was verkaufst du?',
   numeroWhatsApp: 'WhatsApp-Nummer',
   numeroWhatsAppNota: 'Wir verwenden sie nur, um dich zu kontaktieren und dir den Link zu schicken.',
@@ -1080,6 +1085,8 @@ const en = {
   grazieSuggerimentoTesto: 'We list a farm only with the producer’s consent.',
   chiediLink: 'Ask for your link',
   chiediLinkTesto: 'We’ll call you to get to know you, then send your farm’s personal link on WhatsApp. Without that link, nobody can edit the listing.',
+  rivendicaTitolo: 'Claim your listing',
+  rivendicaTesto: (scheda) => `This is the listing “${scheda}”. We’ll call you to get to know you, then send you the personal link on WhatsApp to complete it.`,
   cosaVendi: 'What do you sell?',
   numeroWhatsApp: 'WhatsApp number',
   numeroWhatsAppNota: 'We only use it to call you and send you the link.',

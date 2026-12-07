@@ -1,8 +1,8 @@
 // Le schermate del pannello admin, come HTML. Solo in italiano: lo usa chi gestisce Il mio contadino.
-import { esc } from './views.js?v=b28fbe894d'
-import { CATEGORY_CODES, UNIT_CODES, categoryName, municipalityName, priceText, unitName } from './i18n.js?v=b28fbe894d'
-import { WEEK, formatDay, toClock, todayRome, weekdayName } from './days.js?v=b28fbe894d'
-import { icon } from './icons.js?v=b28fbe894d'
+import { esc } from './views.js?v=dcc5d4b777'
+import { CATEGORY_CODES, UNIT_CODES, categoryName, municipalityName, priceText, unitName } from './i18n.js?v=dcc5d4b777'
+import { WEEK, formatDay, toClock, todayRome, weekdayName } from './days.js?v=dcc5d4b777'
+import { icon } from './icons.js?v=dcc5d4b777'
 
 const ROOT = window.NOSTRANO_ROOT ?? '/'
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)
@@ -337,14 +337,17 @@ export function newFarm(a) {
   const s = a.fromSuggestion
   // Dal suggerimento: nome, e se il maso ha cercato l'indirizzo anche comune, indirizzo e posizione; il contatto del
   // maso che chiede il link è quello per l'invito.
+  // Da una scheda rivendicata arrivano il posto e il punto di OpenStreetMap.
+  const l = s?.listing
+  const confermata = s?.lat !== null && s?.lat !== undefined
   const draft = s ? {
     name: s.name,
-    municipality: s.lat !== null && s.lat !== undefined ? s.place : undefined,
-    address: s.address ?? undefined,
-    lat: s.lat ?? undefined,
-    lng: s.lng ?? undefined,
+    municipality: confermata ? s.place : l?.municipality || undefined,
+    address: s.address ?? (l?.address || undefined),
+    lat: s.lat ?? l?.lat,
+    lng: s.lng ?? l?.lng,
     contact_phone: s.from_farm ? s.contact : undefined,
-    admin_notes: [s.place && `Zona: ${s.place}`, s.products && `Prodotti: ${s.products}`, s.contact && `Contatto dal suggerimento: ${s.contact}`].filter(Boolean).join('\n'),
+    admin_notes: [s.place && `Zona: ${s.place}`, s.products && `Prodotti: ${s.products}`, s.contact && `Contatto dal suggerimento: ${s.contact}`, l && `Scheda rivendicata: ${l.name} (${l.osm})`, l?.website && `Sito: ${l.website}`, l?.products?.length && `Da OpenStreetMap vende: ${l.products.join(', ')}`].filter(Boolean).join('\n'),
   } : {}
   return `
     <a class="back" href="#/masi">← Masi</a>
@@ -678,6 +681,7 @@ export function suggestions(a) {
             <a class="button secondary small" href="#/nuovo?s=${s.id}">Crea la bozza</a>
           </span>
         </div>
+        ${s.listing ? `<p class="small">Rivendica la scheda <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/${esc(s.listing.osm)}">${esc([s.listing.name, s.listing.municipality].filter(Boolean).join(', '))}</a>. Prima di mandare il link controlla che sia davvero il maso.</p>` : ''}
         ${s.address ? `<p class="small">${esc(s.address)}${s.lat !== null ? ` · <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=17/${s.lat}/${s.lng}">posizione confermata sulla mappa</a>` : ''}</p>` : ''}
         ${s.products ? `<p class="small">${esc(s.products)}</p>` : ''}
         ${s.contact ? `<p class="small muted">Contatto: ${esc(s.contact)}</p>` : ''}

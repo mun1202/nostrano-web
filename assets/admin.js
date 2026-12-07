@@ -1,11 +1,11 @@
 // Pannello admin: si apre con un link di accesso (https://ilmiocontadino.com/admin/<codice>), poi il browser resta abilitato.
 // Da qui si creano le schede in bozza, si invitano i masi su WhatsApp e si pubblica.
-import { ROOT, linkCode, removeUploaded, rpc, shrink, upload } from './api.js?v=b28fbe894d'
-import { MUNICIPALITY_CODES, municipalityCode, municipalityName, municipalityOf } from './i18n.js?v=b28fbe894d'
-import * as views from './admin-views.js?v=b28fbe894d'
-import { fromClock } from './days.js?v=b28fbe894d'
-import { sceltaLuogo } from '../sito/luogo.js?v=b28fbe894d'
-import { TESTI } from '../sito/testi.js?v=b28fbe894d'
+import { ROOT, linkCode, removeUploaded, rpc, shrink, upload } from './api.js?v=dcc5d4b777'
+import { MUNICIPALITY_CODES, municipalityCode, municipalityName, municipalityOf } from './i18n.js?v=dcc5d4b777'
+import * as views from './admin-views.js?v=dcc5d4b777'
+import { fromClock } from './days.js?v=dcc5d4b777'
+import { sceltaLuogo } from '../sito/luogo.js?v=dcc5d4b777'
+import { TESTI } from '../sito/testi.js?v=dcc5d4b777'
 
 const root = document.querySelector('#app')
 const navigation = document.querySelector('#nav')
@@ -431,6 +431,8 @@ root.addEventListener('submit', async (event) => {
       const slug = await act(async () => {
         const created = await rpc('admin_farm_save', { p_slug: null, p_data: farm })
         if (suggestion) await rpc('admin_suggestion_set', { p_id: suggestion.id, p_status: 'contacted' })
+        // Quando il maso sarà pubblicato, la scheda rivendicata sparirà da sola.
+        if (suggestion?.listing) await rpc('admin_listing_claim', { p_osm: suggestion.listing.osm, p_slug: created })
         return created
       }, 'Bozza creata: ora prepara l\'invito su WhatsApp')
       if (slug) location.hash = `#/maso/${encodeURIComponent(slug)}`

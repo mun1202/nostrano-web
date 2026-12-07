@@ -1,9 +1,10 @@
 // "Suggerisci un maso", su ogni pagina con il piè di pagina: come "Segnala un maso" nell'app (suggestion_create),
 // con lo stesso accesso anonimo chiesto solo al momento dell'invio. Il pannello lo scrive il generatore
 // (web/genera/pagine.mjs) con indirizzo del progetto e chiave publishable; i bottoni hanno data-suggerisci.
-import { chiamaAnonimo, foglio, mostraErrore } from './browser.js?v=b28fbe894d'
-import { sceltaLuogo } from './luogo.js?v=b28fbe894d'
-import { TESTI, linguaDi } from './testi.js?v=b28fbe894d'
+import { chiamaAnonimo, foglio, mostraErrore } from './browser.js?v=dcc5d4b777'
+import { sceltaLuogo } from './luogo.js?v=dcc5d4b777'
+import { trova } from './schede.js?v=dcc5d4b777'
+import { TESTI, linguaDi } from './testi.js?v=dcc5d4b777'
 
 export function suggerisci() {
   const pannello = document.getElementById('suggerisci')
@@ -22,6 +23,8 @@ export function suggerisci() {
   // "Dove sta il maso": il luogo confermato (cerca, conferma, fatto: web/sito/luogo.js).
   let luogo = null
   let scelta = null
+  // La scheda non verificata da cui si arriva (?scheda=…): vale solo per "Chiedi il tuo link".
+  let scheda = null
   const scrivi = (id, testo) => { $(id).textContent = testo }
   function modo(maso) {
     dalMaso = maso
@@ -35,7 +38,11 @@ export function suggerisci() {
     contatto.type = maso ? 'tel' : 'text'
     contatto.autocomplete = maso ? 'tel' : 'email'
     contatto.required = maso
-    $('suggerisci-dove').hidden = !maso
+    // Di una scheda si sa già dov'è: l'indirizzo non si richiede.
+    $('suggerisci-dove').hidden = !maso || !!scheda
+    if (!maso || !scheda) return
+    scrivi('t-suggerisci', T.rivendicaTitolo)
+    scrivi('suggerisci-sub', T.rivendicaTesto([scheda.name, scheda.municipality].filter(Boolean).join(', ')))
   }
 
   // Dove sta il maso ---------------------------------------------------------------------------------
@@ -45,6 +52,12 @@ export function suggerisci() {
     luogo = null
     $('suggerisci-paese').hidden = false
     if (!dalMaso) return
+    if (scheda) {
+      modulo.elements.nome.value = scheda.name
+      modulo.elements.paese.value = scheda.municipality
+      $('suggerisci-paese').hidden = !!scheda.municipality
+      return
+    }
     scelta = sceltaLuogo({
       contenitore: $('suggerisci-luogo'),
       testi: T.luogo,
@@ -65,6 +78,7 @@ export function suggerisci() {
   for (const b of document.querySelectorAll('[data-suggerisci]')) {
     b.addEventListener('click', () => {
       // Ogni volta un modulo pulito, anche dopo un invio.
+      modulo.reset()
       modo(b.dataset.suggerisci === 'maso')
       nuovoLuogo()
       modulo.hidden = false
@@ -75,7 +89,16 @@ export function suggerisci() {
       $('suggerisci-annulla').textContent = T.annulla
       mostraErrore(errore, '')
       pannello.showModal()
-      modulo.elements.nome.focus()
+      ;(scheda && dalMaso ? contatto : modulo.elements.nome).focus()
+    })
+  }
+  const osm = new URLSearchParams(location.search).get('scheda')
+  const chiedi = document.querySelector('[data-suggerisci="maso"]')
+  if (osm && chiedi) {
+    // Se la scheda non c'è più o il database non risponde, il modulo si apre vuoto come sempre.
+    trova(progetto, osm).catch(() => null).then((v) => {
+      scheda = v
+      if (!pannello.open) chiedi.click()
     })
   }
   modulo.addEventListener('submit', async (e) => {
@@ -99,6 +122,7 @@ export function suggerisci() {
         p_name: nome, p_place: campo('paese', 120), p_products: campo('prodotti', 500), p_contact: numero || null,
         ...(dalMaso ? { p_from_farm: true } : {}),
         ...(dalMaso && luogo ? { p_address: luogo.indirizzo || null, p_lat: luogo.lat, p_lng: luogo.lng } : {}),
+        ...(dalMaso && scheda ? { p_listing: scheda.osm } : {}),
       })
       modulo.reset()
       modulo.hidden = true

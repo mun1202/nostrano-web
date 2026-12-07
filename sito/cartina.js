@@ -2,8 +2,8 @@
 // solo quando si apre la vista) con le tessere di OpenStreetMap di OpenFreeMap, per tutta l'Italia (mappa in
 // web/genera/impostazioni.mjs). Niente account né chiavi; i caratteri stanno sul nostro sito.
 // Colori naturali e vivi (boschi verdi, acqua azzurra, strade principali gialle): i segnaposti bianchi restano in primo piano.
-import { aperto, categoria, esc, icona, scheda, stato } from './comune.js?v=b28fbe894d'
-import { nellArea, riquadro } from './schede.js?v=b28fbe894d'
+import { aperto, categoria, esc, icona, scheda, stato } from './comune.js?v=dcc5d4b777'
+import { nellArea, riquadro } from './schede.js?v=dcc5d4b777'
 
 const CHIARO = {
   terra: '#f2efe4',

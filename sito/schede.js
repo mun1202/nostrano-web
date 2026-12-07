@@ -1,6 +1,6 @@
 // Le schede non verificate (da OpenStreetMap) nel browser: sulla mappa e sotto l'elenco, lette dal database con la
 // chiave publishable. Se il database non risponde o non ha ancora le funzioni, la pagina resta com'era.
-import { distanza, esc, icona } from './comune.js?v=b28fbe894d'
+import { distanza, esc, icona } from './comune.js?v=dcc5d4b777'
 
 async function rpc(schede, nome, argomenti) {
   const r = await fetch(`${schede.url.replace(/\/$/, '')}/rest/v1/rpc/${nome}`, {
@@ -20,6 +20,9 @@ const tutte = (schede) =>
     elenco = null
     throw e
   }))
+
+/** Una scheda sola, per «È il tuo maso?»; null se non c'è più. */
+export const trova = async (schede, osm) => (await tutte(schede)).find((v) => v.osm === osm) ?? null
 
 export const nellArea = async (schede, { sud, ovest, nord, est }) =>
   (await tutte(schede)).filter((v) => v.lat >= sud && v.lat <= nord && v.lng >= ovest && v.lng <= est)
@@ -60,7 +63,7 @@ export function riquadro(v, schede, T) {
     <span class="nv-azioni">
       <a href="https://www.google.com/maps/dir/?api=1&destination=${Number(v.lat)},${Number(v.lng)}" ${fuori}>${esc(T.indicazioni)}</a>
       ${sito ? `<a href="${esc(sito)}" ${fuori}>${esc(T.schedaSito)}</a>` : ''}
-      <a href="${esc(schede.produttori)}">${esc(T.schedaRivendica)}</a>
+      <a href="${esc(`${schede.produttori}?scheda=${encodeURIComponent(v.osm)}`)}">${esc(T.schedaRivendica)}</a>
       <a href="${esc(togli)}">${esc(T.schedaTogli)}</a>
     </span>`
 }

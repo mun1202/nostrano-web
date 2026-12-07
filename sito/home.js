@@ -6,18 +6,18 @@
 import {
   aperto, categoria, esc, giorno, icona, leggiRicerca, nuovaRicerca, ordina, origine, passa, riassunto, riassuntoCosa,
   riassuntoDove, riassuntoQuando, scheda, scriviRicerca, stato, statoScheda, stessaRicerca,
-} from './comune.js?v=b28fbe894d'
-import { adesso, aggiornaDom, barra, foglio, frammento, ogniMinuto, pagina } from './browser.js?v=b28fbe894d'
+} from './comune.js?v=dcc5d4b777'
+import { adesso, aggiornaDom, barra, foglio, frammento, ogniMinuto, pagina } from './browser.js?v=dcc5d4b777'
 import {
   chips, comuniDi, daDove, elencoDove, ordinaMercati, pannello, passiFinestra, passiTelefono, quandoMercato,
   scelteFinestra,
-} from './viste.js?v=b28fbe894d'
-import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=b28fbe894d'
-import { account } from './accedi.js?v=b28fbe894d'
-import { suggerisci } from './suggerisci.js?v=b28fbe894d'
-import { creaCartina } from './cartina.js?v=b28fbe894d'
-import { riquadro, vicine } from './schede.js?v=b28fbe894d'
-import { cercaLuoghi } from './indirizzo.js?v=b28fbe894d'
+} from './viste.js?v=dcc5d4b777'
+import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=dcc5d4b777'
+import { account } from './accedi.js?v=dcc5d4b777'
+import { suggerisci } from './suggerisci.js?v=dcc5d4b777'
+import { creaCartina } from './cartina.js?v=dcc5d4b777'
+import { riquadro, vicine } from './schede.js?v=dcc5d4b777'
+import { cercaLuoghi } from './indirizzo.js?v=dcc5d4b777'
 
 const $ = (id) => document.getElementById(id)
 const { dati, c } = pagina(document.body.dataset.base ?? './')
