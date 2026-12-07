@@ -1,11 +1,11 @@
 // "Il tuo account", /it/account/ e /de/account/: l'email, da quando c'è l'account, Esci ed "Elimina account".
 // Prima di eliminare, una domanda che dice che cosa si cancella (con i numeri dell'account, da account_info).
 // account_delete cancella tutto sul server, senza chiavi segrete nel browser; poi qui si esce e basta.
-import { dataEstesa, esc, giornoDellaData, icona, oraDi } from './comune.js?v=dcc5d4b777'
-import { barra, mostraErrore } from './browser.js?v=dcc5d4b777'
-import { account, sessioneSito } from './accedi.js?v=dcc5d4b777'
-import { suggerisci } from './suggerisci.js?v=dcc5d4b777'
-import { TESTI, linguaDi } from './testi.js?v=dcc5d4b777'
+import { dataEstesa, esc, giornoDellaData, icona, oraDi } from './comune.js?v=ed02db1aed'
+import { barra, mostraErrore } from './browser.js?v=ed02db1aed'
+import { account, sessioneSito } from './accedi.js?v=ed02db1aed'
+import { suggerisci } from './suggerisci.js?v=ed02db1aed'
+import { TESTI, linguaDi } from './testi.js?v=ed02db1aed'
 
 const lang = linguaDi(document.documentElement.lang)
 const T = TESTI[lang]

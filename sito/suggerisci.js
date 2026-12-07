@@ -1,10 +1,10 @@
 // "Suggerisci un maso", su ogni pagina con il piè di pagina: come "Segnala un maso" nell'app (suggestion_create),
 // con lo stesso accesso anonimo chiesto solo al momento dell'invio. Il pannello lo scrive il generatore
 // (web/genera/pagine.mjs) con indirizzo del progetto e chiave publishable; i bottoni hanno data-suggerisci.
-import { chiamaAnonimo, foglio, mostraErrore } from './browser.js?v=dcc5d4b777'
-import { sceltaLuogo } from './luogo.js?v=dcc5d4b777'
-import { trova } from './schede.js?v=dcc5d4b777'
-import { TESTI, linguaDi } from './testi.js?v=dcc5d4b777'
+import { chiamaAnonimo, foglio, mostraErrore } from './browser.js?v=ed02db1aed'
+import { sceltaLuogo } from './luogo.js?v=ed02db1aed'
+import { trova } from './schede.js?v=ed02db1aed'
+import { TESTI, linguaDi } from './testi.js?v=ed02db1aed'
 
 export function suggerisci() {
   const pannello = document.getElementById('suggerisci')

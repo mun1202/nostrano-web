@@ -1,8 +1,8 @@
 // Le schermate del pannello admin, come HTML. Solo in italiano: lo usa chi gestisce Il mio contadino.
-import { esc } from './views.js?v=dcc5d4b777'
-import { CATEGORY_CODES, UNIT_CODES, categoryName, municipalityName, priceText, unitName } from './i18n.js?v=dcc5d4b777'
-import { WEEK, formatDay, toClock, todayRome, weekdayName } from './days.js?v=dcc5d4b777'
-import { icon } from './icons.js?v=dcc5d4b777'
+import { esc } from './views.js?v=ed02db1aed'
+import { CATEGORY_CODES, UNIT_CODES, categoryName, municipalityName, priceText, unitName } from './i18n.js?v=ed02db1aed'
+import { WEEK, formatDay, toClock, todayRome, weekdayName } from './days.js?v=ed02db1aed'
+import { icon } from './icons.js?v=ed02db1aed'
 
 const ROOT = window.NOSTRANO_ROOT ?? '/'
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)

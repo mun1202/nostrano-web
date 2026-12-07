@@ -1,7 +1,7 @@
 {
   "name": "Il mio contadino · Masi che vendono direttamente",
   "short_name": "Contadino",
-  "description": "I masi dell'Alto Adige che vendono direttamente: orari, prodotti e prezzi aggiornati dai produttori.",
+  "description": "I masi che vendono direttamente: orari, prodotti e prezzi aggiornati dai produttori.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "../it/",

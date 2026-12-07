@@ -1,11 +1,11 @@
 // Pannello admin: si apre con un link di accesso (https://ilmiocontadino.com/admin/<codice>), poi il browser resta abilitato.
 // Da qui si creano le schede in bozza, si invitano i masi su WhatsApp e si pubblica.
-import { ROOT, linkCode, removeUploaded, rpc, shrink, upload } from './api.js?v=dcc5d4b777'
-import { MUNICIPALITY_CODES, municipalityCode, municipalityName, municipalityOf } from './i18n.js?v=dcc5d4b777'
-import * as views from './admin-views.js?v=dcc5d4b777'
-import { fromClock } from './days.js?v=dcc5d4b777'
-import { sceltaLuogo } from '../sito/luogo.js?v=dcc5d4b777'
-import { TESTI } from '../sito/testi.js?v=dcc5d4b777'
+import { ROOT, linkCode, removeUploaded, rpc, shrink, upload } from './api.js?v=ed02db1aed'
+import { MUNICIPALITY_CODES, municipalityCode, municipalityName, municipalityOf } from './i18n.js?v=ed02db1aed'
+import * as views from './admin-views.js?v=ed02db1aed'
+import { fromClock } from './days.js?v=ed02db1aed'
+import { sceltaLuogo } from '../sito/luogo.js?v=ed02db1aed'
+import { TESTI } from '../sito/testi.js?v=ed02db1aed'
 
 const root = document.querySelector('#app')
 const navigation = document.querySelector('#nav')
@@ -228,11 +228,11 @@ function inviteMessage(invite, link, published) {
   if (invite.language === 'de') {
     return published
       ? `Hallo${name}! Hier ist der neue Link, um das Profil von ${invite.name} auf Il mio contadino zu aktualisieren:\n\n${link}\n\nDer alte Link funktioniert nicht mehr. Der Link ist persönlich: Bitte nicht weiterleiten.`
-      : `Hallo${name}! Ich schreibe dir für Il mio contadino, die kostenlose App, mit der man Südtiroler Höfe mit Direktverkauf findet.\n\nWir haben das Profil von ${invite.name} vorbereitet. Über diesen Link kannst du es in wenigen Minuten prüfen und ergänzen: Produkte und Preise, Öffnungszeiten, ein paar Zeilen über den Hof. Ohne Konto und ohne Passwort.\n\n${link}\n\nWenn es fertig ist, veröffentlichen wir es. Der Link ist persönlich: Bitte nicht weiterleiten.`
+      : `Hallo${name}! Ich schreibe dir für Il mio contadino, die kostenlose App, mit der man Höfe mit Direktverkauf findet.\n\nWir haben das Profil von ${invite.name} vorbereitet. Über diesen Link kannst du es in wenigen Minuten prüfen und ergänzen: Produkte und Preise, Öffnungszeiten, ein paar Zeilen über den Hof. Ohne Konto und ohne Passwort.\n\n${link}\n\nWenn es fertig ist, veröffentlichen wir es. Der Link ist persönlich: Bitte nicht weiterleiten.`
   }
   return published
     ? `Ciao${name}! Ecco il link nuovo per aggiornare la scheda di ${invite.name} su Il mio contadino:\n\n${link}\n\nQuello di prima non funziona più. Il link è personale: non inoltrarlo.`
-    : `Ciao${name}! Ti scrivo per Il mio contadino, l'app gratuita che fa trovare i masi dell'Alto Adige che vendono direttamente.\n\nAbbiamo preparato la scheda di ${invite.name}. Da questo link puoi controllarla e completarla in pochi minuti: prodotti e prezzi, orari, due righe sul maso. Niente account e niente password.\n\n${link}\n\nQuando è pronta la pubblichiamo noi. Il link è personale: non inoltrarlo.`
+    : `Ciao${name}! Ti scrivo per Il mio contadino, l'app gratuita che fa trovare i masi che vendono direttamente.\n\nAbbiamo preparato la scheda di ${invite.name}. Da questo link puoi controllarla e completarla in pochi minuti: prodotti e prezzi, orari, due righe sul maso. Niente account e niente password.\n\n${link}\n\nQuando è pronta la pubblichiamo noi. Il link è personale: non inoltrarlo.`
 }
 
 const whatsappLink = (phone, text) => `https://wa.me/${whatsappNumber(phone)}?text=${encodeURIComponent(text)}`

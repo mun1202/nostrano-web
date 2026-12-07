@@ -1,13 +1,13 @@
 // Pagina di un maso. L'HTML arriva già pronto dal generatore (web/genera/pagine.mjs): qui la galleria con il
 // contatore, "Segnala un errore" e quello che dipende dall'ora, ricalcolato nel browser così resta giusto anche su
 // una pagina generata un'ora prima: stato, orari di oggi, giorni speciali, novità scadute, "aggiornata … fa".
-import { badge, distanza, km, novita, rigaStato, stato } from './comune.js?v=dcc5d4b777'
-import { adesso, barra, chiamaAnonimo, foglio, frammento, mostraErrore, ogniMinuto, pagina } from './browser.js?v=dcc5d4b777'
-import { aggiornata, oggiMaso, orariMaso, pillStato, quandoPrezzi } from './viste.js?v=dcc5d4b777'
-import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=dcc5d4b777'
-import { suggerisci } from './suggerisci.js?v=dcc5d4b777'
-import { account } from './accedi.js?v=dcc5d4b777'
-import { richiesta } from './richiesta.js?v=dcc5d4b777'
+import { badge, distanza, km, novita, rigaStato, stato } from './comune.js?v=ed02db1aed'
+import { adesso, barra, chiamaAnonimo, foglio, frammento, mostraErrore, ogniMinuto, pagina } from './browser.js?v=ed02db1aed'
+import { aggiornata, oggiMaso, orariMaso, pillStato, quandoPrezzi } from './viste.js?v=ed02db1aed'
+import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=ed02db1aed'
+import { suggerisci } from './suggerisci.js?v=ed02db1aed'
+import { account } from './accedi.js?v=ed02db1aed'
+import { richiesta } from './richiesta.js?v=ed02db1aed'
 
 const { dati, c } = pagina('../../')
 const f = dati.f
