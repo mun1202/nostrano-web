@@ -2,7 +2,8 @@
 // solo quando si apre la vista) con le tessere di OpenStreetMap di OpenFreeMap, per tutta l'Italia (mappa in
 // web/genera/impostazioni.mjs). Niente account né chiavi; i caratteri stanno sul nostro sito.
 // Colori naturali e vivi (boschi verdi, acqua azzurra, strade principali gialle): i segnaposti bianchi restano in primo piano.
-import { aperto, categoria, esc, icona, scheda, stato } from './comune.js?v=ae20827c34'
+import { aperto, categoria, esc, icona, scheda, stato } from './comune.js?v=b28fbe894d'
+import { nellArea, riquadro } from './schede.js?v=b28fbe894d'
 
 const CHIARO = {
   terra: '#f2efe4',
@@ -129,7 +130,7 @@ export function completa(cartina) {
   return { ...cartina, libreria: pieno(cartina.libreria), font: `${pieno(cartina.font)}{fontstack}/{range}.pbf` }
 }
 
-export async function creaCartina({ contenitore, cartina: dalGeneratore, c, prepara = () => {} }) {
+export async function creaCartina({ contenitore, cartina: dalGeneratore, schede = null, c, prepara = () => {} }) {
   const T = c.T
   const cartina = completa(dalGeneratore)
   contenitore.innerHTML = `<div class="cartina-mappa"></div><p class="cartina-carica">${esc(T.mappaCarica)}</p>`
@@ -269,6 +270,36 @@ export async function creaCartina({ contenitore, cartina: dalGeneratore, c, prep
     const centro = [membri.reduce((t, f) => t + f.lng, 0) / membri.length, membri.reduce((t, f) => t + f.lat, 0) / membri.length]
     return new maplibregl.Marker({ element: el }).setLngLat(centro).addTo(map)
   }
+
+  // Le schede non verificate: puntini grigi (a gruppi da lontano) sotto i segnaposti dei masi veri.
+  function schedeNonVerificate() {
+    const vuoto = { type: 'FeatureCollection', features: [] }
+    map.addSource('schede', { type: 'geojson', data: vuoto, cluster: true, clusterRadius: 44, clusterMaxZoom: 13 })
+    map.addLayer({ id: 'schede-gruppi', type: 'circle', source: 'schede', filter: ['has', 'point_count'], paint: { 'circle-color': '#a1a1aa', 'circle-radius': 14, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } })
+    map.addLayer({ id: 'schede-numeri', type: 'symbol', source: 'schede', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Medium'], 'text-size': 11 }, paint: { 'text-color': '#ffffff' } })
+    map.addLayer({ id: 'schede-punti', type: 'circle', source: 'schede', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': '#71717a', 'circle-radius': 7, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } })
+    let richiesta = 0
+    const carica = async () => {
+      const questa = ++richiesta
+      const b = map.getBounds()
+      const voci = await nellArea(schede, { sud: b.getSouth(), ovest: b.getWest(), nord: b.getNorth(), est: b.getEast() }).catch(() => null)
+      if (!voci || questa !== richiesta) return
+      map.getSource('schede').setData({ type: 'FeatureCollection', features: voci.map((v) => ({ type: 'Feature', properties: v, geometry: { type: 'Point', coordinates: [v.lng, v.lat] } })) })
+    }
+    map.on('moveend', carica)
+    carica()
+    map.on('click', 'schede-punti', (ev) => {
+      chiudiScheda()
+      const nuova = document.createElement('div')
+      nuova.className = 'cartina-scheda'
+      nuova.innerHTML = `<div class="non-verificati"><div class="nv-sola">${riquadro(ev.features[0].properties, schede, T)}</div></div>
+        <button class="icon-btn cartina-chiudi" type="button" aria-label="${esc(T.chiudi)}">${icona('x')}</button>`
+      nuova.querySelector('.cartina-chiudi').addEventListener('click', chiudiScheda)
+      contenitore.append(nuova)
+    })
+    map.on('click', 'schede-gruppi', (ev) => map.easeTo({ center: ev.features[0].geometry.coordinates, zoom: map.getZoom() + 2, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300 }))
+  }
+  if (schede) schedeNonVerificate()
 
   map.on('zoomend', () => { if (Math.floor(map.getZoom()) !== livello) raggruppa() })
 

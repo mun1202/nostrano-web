@@ -5,9 +5,9 @@
 //           segnaposto, e si può anche toccare il maso direttamente. "Conferma l'indirizzo".
 //   fatto   una riga con l'indirizzo e "Cambia".
 // cambia(luogo) arriva alla conferma: { indirizzo, comune, comuni, lat, lng }. Senza cartina non c'è la mappa.
-import { esc } from './comune.js?v=ae20827c34'
-import { cercaIndirizzo, luogoDelPunto } from './indirizzo.js?v=ae20827c34'
-import { mappaPunto } from './punto.js?v=ae20827c34'
+import { esc } from './comune.js?v=b28fbe894d'
+import { cercaIndirizzo, luogoDelPunto } from './indirizzo.js?v=b28fbe894d'
+import { mappaPunto } from './punto.js?v=b28fbe894d'
 
 // La pausa dopo l'ultima lettera prima di cercare: a ogni lettera sarebbero troppe richieste per Photon.
 const PAUSA = 450

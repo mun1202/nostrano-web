@@ -6,17 +6,18 @@
 import {
   aperto, categoria, esc, giorno, icona, leggiRicerca, nuovaRicerca, ordina, origine, passa, riassunto, riassuntoCosa,
   riassuntoDove, riassuntoQuando, scheda, scriviRicerca, stato, statoScheda, stessaRicerca,
-} from './comune.js?v=ae20827c34'
-import { adesso, aggiornaDom, barra, foglio, frammento, ogniMinuto, pagina } from './browser.js?v=ae20827c34'
+} from './comune.js?v=b28fbe894d'
+import { adesso, aggiornaDom, barra, foglio, frammento, ogniMinuto, pagina } from './browser.js?v=b28fbe894d'
 import {
   chips, comuniDi, daDove, elencoDove, ordinaMercati, pannello, passiFinestra, passiTelefono, quandoMercato,
   scelteFinestra,
-} from './viste.js?v=ae20827c34'
-import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=ae20827c34'
-import { account } from './accedi.js?v=ae20827c34'
-import { suggerisci } from './suggerisci.js?v=ae20827c34'
-import { creaCartina } from './cartina.js?v=ae20827c34'
-import { cercaLuoghi } from './indirizzo.js?v=ae20827c34'
+} from './viste.js?v=b28fbe894d'
+import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=b28fbe894d'
+import { account } from './accedi.js?v=b28fbe894d'
+import { suggerisci } from './suggerisci.js?v=b28fbe894d'
+import { creaCartina } from './cartina.js?v=b28fbe894d'
+import { riquadro, vicine } from './schede.js?v=b28fbe894d'
+import { cercaLuoghi } from './indirizzo.js?v=b28fbe894d'
 
 const $ = (id) => document.getElementById(id)
 const { dati, c } = pagina(document.body.dataset.base ?? './')
@@ -98,8 +99,31 @@ function mostra({ entra = false, dallaRicerca = false } = {}) {
   riassunti({ anima: dallaRicerca })
   if ($('pannello').open) mostraPannello()
   mostraCartina({ anima: dallaRicerca })
+  mostraVicine()
   salva()
   inizioRisultati()
+}
+
+// Sotto l'elenco, i posti non verificati più vicini al luogo scelto o a chi ha dato la posizione: così chi cerca
+// lontano dai masi iscritti non trova la pagina vuota.
+let vicineChieste = ''
+async function mostraVicine() {
+  const punto = r.luogo ?? posizione
+  if (!dati.schede || !punto) return $('vicine')?.remove()
+  const chiave = `${punto.lat.toFixed(2)},${punto.lng.toFixed(2)}`
+  if (chiave === vicineChieste && $('vicine')) return
+  vicineChieste = chiave
+  const voci = await vicine(dati.schede, punto).catch(() => [])
+  if (chiave !== vicineChieste) return
+  $('vicine')?.remove()
+  if (!voci.length) return
+  const sezione = document.createElement('section')
+  sezione.id = 'vicine'
+  sezione.className = 'block'
+  sezione.innerHTML = `<h2>${esc(T.schedeVicine)}</h2><p class="muted">${esc(T.schedeSpiega)}</p>
+    <ul class="non-verificati">${voci.map((v) => `<li>${riquadro(v, dati.schede, T)}</li>`).join('')}</ul>
+    <p class="muted"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>`
+  $('risultati').append(sezione)
 }
 
 // Con una ricerca nuova l'elenco riparte dal primo maso: se si era scesi più in basso, si torna all'inizio dei
@@ -140,6 +164,7 @@ function mostraCartina({ inquadra = true, anima = false } = {}) {
   cartina ??= creaCartina({
     contenitore: $('cartina'),
     cartina: dati.cartina,
+    schede: dati.schede,
     c,
     prepara: (el) => {
       mostraCuori(el, pref)

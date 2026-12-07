@@ -2,11 +2,11 @@
 // la home con il filtro "Preferiti"). Senza account stanno nel browser; con l'account anche sul server (accedi.js), e
 // quando arrivano la pagina si rifà. Un cuore tolto lascia la scheda finché la pagina non si rifà: un tocco per
 // sbaglio si rimedia toccando di nuovo, come nella home.
-import { esc, icona, scheda } from './comune.js?v=ae20827c34'
-import { barra, pagina } from './browser.js?v=ae20827c34'
-import { account, sessioneSito } from './accedi.js?v=ae20827c34'
-import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=ae20827c34'
-import { suggerisci } from './suggerisci.js?v=ae20827c34'
+import { esc, icona, scheda } from './comune.js?v=b28fbe894d'
+import { barra, pagina } from './browser.js?v=b28fbe894d'
+import { account, sessioneSito } from './accedi.js?v=b28fbe894d'
+import { mostraCuori, preferiti, toccaCuore } from './preferiti.js?v=b28fbe894d'
+import { suggerisci } from './suggerisci.js?v=b28fbe894d'
 
 const { dati, c } = pagina('../')
 const T = c.T

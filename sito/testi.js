@@ -11,6 +11,16 @@ export const NOME = 'Il mio contadino'
 const piu = (n, uno, tanti) => `${n} ${n === 1 ? uno : tanti}`
 
 const it = {
+  schedeVicine: "Altri posti vicini, non verificati",
+  schedeSpiega: "Presi da OpenStreetMap: non li abbiamo verificati.",
+  schedaNonVerificata: "Non verificata",
+  schedaNegozio: "Vendita al maso",
+  schedaDistributore: "Distributore",
+  schedaRivendica: "È il tuo maso? Rivendicalo",
+  schedaTogli: "Fallo togliere",
+  schedaTogliOggetto: "Togliete la scheda",
+  schedaSito: "Sito web",
+  schedaProdotti: { latte: 'Latte', formaggi: 'Latticini', uova: 'Uova', frutta: 'Frutta', verdura: 'Verdura', carne: 'Carne e salumi', miele: 'Miele', vino: 'Vino', pane: 'Pane', olio: 'Olio', cereali: 'Riso e pasta' },
   locale: 'it-IT',
   giorni: ['', 'domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'],
   mesi: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
@@ -435,6 +445,16 @@ const it = {
 }
 
 const de = {
+  schedeVicine: "Weitere Orte in der Nähe, nicht geprüft",
+  schedeSpiega: "Aus OpenStreetMap: von uns nicht geprüft.",
+  schedaNonVerificata: "Nicht geprüft",
+  schedaNegozio: "Verkauf am Hof",
+  schedaDistributore: "Automat",
+  schedaRivendica: "Dein Hof? Übernimm ihn",
+  schedaTogli: "Entfernen lassen",
+  schedaTogliOggetto: "Bitte Eintrag entfernen",
+  schedaSito: "Website",
+  schedaProdotti: { latte: 'Milch', formaggi: 'Milchprodukte', uova: 'Eier', frutta: 'Obst', verdura: 'Gemüse', carne: 'Fleisch und Wurst', miele: 'Honig', vino: 'Wein', pane: 'Brot', olio: 'Öl', cereali: 'Reis und Pasta' },
   locale: 'de-DE',
   giorni: ['', 'Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
   mesi: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
@@ -845,6 +865,16 @@ const de = {
 }
 
 const en = {
+  schedeVicine: "More places nearby, not verified",
+  schedeSpiega: "From OpenStreetMap: we have not checked them.",
+  schedaNonVerificata: "Not verified",
+  schedaNegozio: "Farm shop",
+  schedaDistributore: "Vending machine",
+  schedaRivendica: "Your farm? Claim it",
+  schedaTogli: "Have it removed",
+  schedaTogliOggetto: "Please remove the listing",
+  schedaSito: "Website",
+  schedaProdotti: { latte: 'Milk', formaggi: 'Dairy', uova: 'Eggs', frutta: 'Fruit', verdura: 'Vegetables', carne: 'Meat', miele: 'Honey', vino: 'Wine', pane: 'Bread', olio: 'Oil', cereali: 'Rice and pasta' },
   locale: 'en-GB',
   giorni: ['', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   mesi: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],

@@ -2,11 +2,11 @@
 // account, Esci), il pannello "Accedi" (email → codice di 6 cifre → fatto) e il pallino quando un maso ha cambiato
 // lo stato di una richiesta dall'ultima visita. Al primo accesso i preferiti del browser si uniscono a quelli
 // dell'account; dopo, quelli dell'account valgono su ogni dispositivo. La sessione la tiene sessione.js.
-import { esc, icona } from './comune.js?v=ae20827c34'
-import { foglio, mostraErrore } from './browser.js?v=ae20827c34'
-import { preferiti } from './preferiti.js?v=ae20827c34'
-import { apriSessione, puoRicordare } from './sessione.js?v=ae20827c34'
-import { TESTI, linguaDi } from './testi.js?v=ae20827c34'
+import { esc, icona } from './comune.js?v=b28fbe894d'
+import { foglio, mostraErrore } from './browser.js?v=b28fbe894d'
+import { preferiti } from './preferiti.js?v=b28fbe894d'
+import { apriSessione, puoRicordare } from './sessione.js?v=b28fbe894d'
+import { TESTI, linguaDi } from './testi.js?v=b28fbe894d'
 
 const T = TESTI[linguaDi(document.documentElement.lang)]
 const $ = (id) => document.getElementById(id)
