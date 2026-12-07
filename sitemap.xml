@@ -1413,6 +1413,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ilmiocontadino.com/it/contatti/"/>
   </url>
   <url>
+    <loc>https://ilmiocontadino.com/it/da-completare/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ilmiocontadino.com/it/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ilmiocontadino.com/de/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilmiocontadino.com/en/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilmiocontadino.com/it/da-completare/"/>
+  </url>
+  <url>
+    <loc>https://ilmiocontadino.com/de/da-completare/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ilmiocontadino.com/it/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ilmiocontadino.com/de/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilmiocontadino.com/en/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilmiocontadino.com/it/da-completare/"/>
+  </url>
+  <url>
+    <loc>https://ilmiocontadino.com/en/da-completare/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ilmiocontadino.com/it/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ilmiocontadino.com/de/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ilmiocontadino.com/en/da-completare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ilmiocontadino.com/it/da-completare/"/>
+  </url>
+  <url>
     <loc>https://ilmiocontadino.com/per-i-produttori/</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://ilmiocontadino.com/per-i-produttori/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://ilmiocontadino.com/per-i-produttori/de/"/>
