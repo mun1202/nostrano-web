@@ -1,10 +1,10 @@
 // "Suggerisci un maso", su ogni pagina con il piè di pagina: come "Segnala un maso" nell'app (suggestion_create),
 // con lo stesso accesso anonimo chiesto solo al momento dell'invio. Il pannello lo scrive il generatore
 // (web/genera/pagine.mjs) con indirizzo del progetto e chiave publishable; i bottoni hanno data-suggerisci.
-import { chiamaAnonimo, foglio, mostraErrore } from './browser.js?v=ed02db1aed'
-import { sceltaLuogo } from './luogo.js?v=ed02db1aed'
-import { trova } from './schede.js?v=ed02db1aed'
-import { TESTI, linguaDi } from './testi.js?v=ed02db1aed'
+import { chiamaAnonimo, foglio, mostraErrore } from './browser.js?v=e5905d2c26'
+import { sceltaLuogo } from './luogo.js?v=e5905d2c26'
+import { trova } from './schede.js?v=e5905d2c26'
+import { TESTI, linguaDi } from './testi.js?v=e5905d2c26'
 
 export function suggerisci() {
   const pannello = document.getElementById('suggerisci')
@@ -108,6 +108,11 @@ export function suggerisci() {
     if (!nome) {
       mostraErrore(errore, T.scriviNome)
       return modulo.elements.nome.focus()
+    }
+    // Molte schede non dicono il comune, e senza non si può creare la bozza.
+    if (dalMaso && scheda && !campo('paese', 120)) {
+      mostraErrore(errore, T.scriviComune)
+      return modulo.elements.paese.focus()
     }
     const numero = campo('contatto', 200)
     if (dalMaso && !numero) {

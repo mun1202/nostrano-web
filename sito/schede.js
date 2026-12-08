@@ -1,6 +1,6 @@
 // Le schede non verificate (da OpenStreetMap) nel browser: sulla mappa e sotto l'elenco, lette dal database con la
 // chiave publishable. Se il database non risponde o non ha ancora le funzioni, la pagina resta com'era.
-import { distanza, esc, icona } from './comune.js?v=ed02db1aed'
+import { distanza, esc, icona } from './comune.js?v=e5905d2c26'
 
 async function rpc(schede, nome, argomenti) {
   const r = await fetch(`${schede.url.replace(/\/$/, '')}/rest/v1/rpc/${nome}`, {

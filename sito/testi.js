@@ -245,6 +245,7 @@ const it = {
   numeroWhatsApp: 'Numero WhatsApp',
   numeroWhatsAppNota: 'Lo usiamo solo per sentirti e mandarti il link.',
   scriviNumero: 'Scrivi il numero su cui mandarti il link.',
+  scriviComune: 'Scrivi in che comune sta il maso.',
   grazieLink: 'Grazie, ti scriviamo su WhatsApp',
   grazieLinkTesto: 'Prima di mandarti il link ti sentiamo per conoscerci.',
   // "Dove sta il maso": l'indirizzo cercato e confermato sulla mappa, facoltativo.
@@ -671,6 +672,7 @@ const de = {
   numeroWhatsApp: 'WhatsApp-Nummer',
   numeroWhatsAppNota: 'Wir verwenden sie nur, um dich zu kontaktieren und dir den Link zu schicken.',
   scriviNumero: 'Gib die Nummer an, an die wir den Link schicken sollen.',
+  scriviComune: 'Gib an, in welcher Gemeinde der Hof liegt.',
   grazieLink: 'Danke, wir schreiben dir auf WhatsApp',
   grazieLinkTesto: 'Bevor wir dir den Link schicken, melden wir uns, um dich kennenzulernen.',
   doveMaso: 'Wo der Hof liegt',
@@ -1091,6 +1093,7 @@ const en = {
   numeroWhatsApp: 'WhatsApp number',
   numeroWhatsAppNota: 'We only use it to call you and send you the link.',
   scriviNumero: 'Write the number to send the link to.',
+  scriviComune: 'Write which town the farm is in.',
   grazieLink: 'Thank you, we’ll write to you on WhatsApp',
   grazieLinkTesto: 'Before we send you the link, we’ll call you to get to know you.',
   doveMaso: 'Where the farm is',

@@ -1,8 +1,8 @@
 // Le schermate del pannello admin, come HTML. Solo in italiano: lo usa chi gestisce Il mio contadino.
-import { esc } from './views.js?v=ed02db1aed'
-import { CATEGORY_CODES, UNIT_CODES, categoryName, municipalityName, priceText, unitName } from './i18n.js?v=ed02db1aed'
-import { WEEK, formatDay, toClock, todayRome, weekdayName } from './days.js?v=ed02db1aed'
-import { icon } from './icons.js?v=ed02db1aed'
+import { esc } from './views.js?v=e5905d2c26'
+import { CATEGORY_CODES, UNIT_CODES, categoryName, municipalityName, priceText, unitName } from './i18n.js?v=e5905d2c26'
+import { WEEK, formatDay, toClock, todayRome, weekdayName } from './days.js?v=e5905d2c26'
+import { icon } from './icons.js?v=e5905d2c26'
 
 const ROOT = window.NOSTRANO_ROOT ?? '/'
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)
@@ -342,7 +342,7 @@ export function newFarm(a) {
   const confermata = s?.lat !== null && s?.lat !== undefined
   const draft = s ? {
     name: s.name,
-    municipality: confermata ? s.place : l?.municipality || undefined,
+    municipality: confermata ? s.place : l ? l.municipality || s.place || undefined : undefined,
     address: s.address ?? (l?.address || undefined),
     lat: s.lat ?? l?.lat,
     lng: s.lng ?? l?.lng,
