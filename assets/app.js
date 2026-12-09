@@ -1,13 +1,13 @@
 // Pagina del produttore: si apre dal link personale https://ilmiocontadino.com/modifica/<token>.
 // Fa le stesse cose dell'area produttore dell'app, con le stesse funzioni del database.
-import { ROOT, accountEmail, linkCode, askAi, removeUploaded, rpc, sendCode, shrink, signOut, upload, verifyCode } from './api.js?v=e5905d2c26'
-import { errorText, initialLanguage, municipalityCode, municipalityName, municipalityOf, parseAmount, rememberLanguage, t } from './i18n.js?v=e5905d2c26'
-import { sceltaLuogo } from '../sito/luogo.js?v=e5905d2c26'
-import { TESTI } from '../sito/testi.js?v=e5905d2c26'
-import { WEEK, addDays, fromClock, todayRome } from './days.js?v=e5905d2c26'
-import * as views from './views.js?v=e5905d2c26'
-import * as notify from './notify.js?v=e5905d2c26'
-import { icon } from './icons.js?v=e5905d2c26'
+import { ROOT, accountEmail, linkCode, askAi, removeUploaded, rpc, sendCode, shrink, signOut, upload, verifyCode } from './api.js?v=3831863ee8'
+import { errorText, initialLanguage, municipalityCode, municipalityName, municipalityOf, parseAmount, rememberLanguage, t } from './i18n.js?v=3831863ee8'
+import { sceltaLuogo } from '../sito/luogo.js?v=3831863ee8'
+import { TESTI } from '../sito/testi.js?v=3831863ee8'
+import { WEEK, addDays, fromClock, todayRome } from './days.js?v=3831863ee8'
+import * as views from './views.js?v=3831863ee8'
+import * as notify from './notify.js?v=3831863ee8'
+import { icon } from './icons.js?v=3831863ee8'
 
 const root = document.querySelector('#app')
 const nav = document.querySelector('#nav')

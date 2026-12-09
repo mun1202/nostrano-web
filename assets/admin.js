@@ -1,11 +1,11 @@
 // Pannello admin: si apre con un link di accesso (https://ilmiocontadino.com/admin/<codice>), poi il browser resta abilitato.
 // Da qui si creano le schede in bozza, si invitano i masi su WhatsApp e si pubblica.
-import { ROOT, linkCode, removeUploaded, rpc, shrink, upload } from './api.js?v=e5905d2c26'
-import { MUNICIPALITY_CODES, municipalityCode, municipalityName, municipalityOf } from './i18n.js?v=e5905d2c26'
-import * as views from './admin-views.js?v=e5905d2c26'
-import { fromClock } from './days.js?v=e5905d2c26'
-import { sceltaLuogo } from '../sito/luogo.js?v=e5905d2c26'
-import { TESTI } from '../sito/testi.js?v=e5905d2c26'
+import { ROOT, linkCode, removeUploaded, rpc, shrink, upload } from './api.js?v=3831863ee8'
+import { MUNICIPALITY_CODES, municipalityCode, municipalityName, municipalityOf } from './i18n.js?v=3831863ee8'
+import * as views from './admin-views.js?v=3831863ee8'
+import { fromClock } from './days.js?v=3831863ee8'
+import { sceltaLuogo } from '../sito/luogo.js?v=3831863ee8'
+import { TESTI } from '../sito/testi.js?v=3831863ee8'
 
 const root = document.querySelector('#app')
 const navigation = document.querySelector('#nav')

@@ -8,10 +8,10 @@
 import {
   accettaRichieste, dataEstesa, esc, fasceTesto, fasce, giorniRichiesta, icona, maiuscola, nomeProdotto, passo, prezzo,
   quantita, unitaDi,
-} from './comune.js?v=e5905d2c26'
-import { adesso, foglio, mostraErrore } from './browser.js?v=e5905d2c26'
-import { apriAccesso, mieRichieste, progetto, sessioneSito } from './accedi.js?v=e5905d2c26'
-import { rpcPubblica } from './sessione.js?v=e5905d2c26'
+} from './comune.js?v=3831863ee8'
+import { adesso, foglio, mostraErrore } from './browser.js?v=3831863ee8'
+import { apriAccesso, mieRichieste, progetto, sessioneSito } from './accedi.js?v=3831863ee8'
+import { rpcPubblica } from './sessione.js?v=3831863ee8'
 
 // La bozza resta in questa scheda del browser mentre si accede: se la pagina si ricarica (per esempio passando
 // all'app della posta per il codice), si ritrova com'era.

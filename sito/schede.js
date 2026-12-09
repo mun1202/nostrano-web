@@ -1,6 +1,6 @@
 // Le schede non verificate (da OpenStreetMap) nel browser: sulla mappa e sotto l'elenco, lette dal database con la
 // chiave publishable. Se il database non risponde o non ha ancora le funzioni, la pagina resta com'era.
-import { distanza, esc, icona } from './comune.js?v=e5905d2c26'
+import { distanza, esc, icona } from './comune.js?v=3831863ee8'
 
 async function rpc(schede, nome, argomenti) {
   const r = await fetch(`${schede.url.replace(/\/$/, '')}/rest/v1/rpc/${nome}`, {
@@ -64,6 +64,7 @@ export function riquadro(v, schede, T) {
       <a href="https://www.google.com/maps/dir/?api=1&destination=${Number(v.lat)},${Number(v.lng)}" ${fuori}>${esc(T.indicazioni)}</a>
       ${sito ? `<a href="${esc(sito)}" ${fuori}>${esc(T.schedaSito)}</a>` : ''}
       <a href="${esc(`${schede.produttori}?scheda=${encodeURIComponent(v.osm)}`)}">${esc(T.schedaRivendica)}</a>
+      <a href="https://www.openstreetmap.org/${esc(v.osm)}" ${fuori}>${esc(T.schedaOsm)}</a>
       <a href="${esc(togli)}">${esc(T.schedaTogli)}</a>
     </span>`
 }

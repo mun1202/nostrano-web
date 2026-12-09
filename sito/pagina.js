@@ -1,9 +1,9 @@
 // Pagine semplici del sito pubblico (mercati, come funziona, privacy…): la barra in alto e, dove ci sono
 // schede di masi, lo stato "aperto ora" ricalcolato ogni minuto, come nella home.
-import { badge, rigaStato, stato } from './comune.js?v=e5905d2c26'
-import { adesso, barra, frammento, ogniMinuto, pagina } from './browser.js?v=e5905d2c26'
-import { suggerisci } from './suggerisci.js?v=e5905d2c26'
-import { account } from './accedi.js?v=e5905d2c26'
+import { badge, rigaStato, stato } from './comune.js?v=3831863ee8'
+import { adesso, barra, frammento, ogniMinuto, pagina } from './browser.js?v=3831863ee8'
+import { suggerisci } from './suggerisci.js?v=3831863ee8'
+import { account } from './accedi.js?v=3831863ee8'
 
 barra()
 suggerisci()

@@ -1,6 +1,6 @@
 // Parti del sito pubblico che servono solo nel browser: l'ora di adesso, il contesto della pagina, la barra in alto.
-import { oraDi } from './comune.js?v=e5905d2c26'
-import { TESTI, linguaDi } from './testi.js?v=e5905d2c26'
+import { oraDi } from './comune.js?v=3831863ee8'
+import { TESTI, linguaDi } from './testi.js?v=3831863ee8'
 
 // Ora di Roma. Per le prove, con "?ora=2026-10-30T10:00" nell'indirizzo il sito fa finta che sia quell'ora.
 export function adesso() {
