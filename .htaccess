@@ -17,6 +17,10 @@ RewriteRule ^ https://ilmiocontadino.com%{REQUEST_URI} [L,R=301]
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Le pagine non si possono mostrare dentro un altro sito (nessuno può far toccare un pulsante del maso di nascosto).
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Dopo la prima visita il browser usa solo https, per un anno.
+  Header always set Strict-Transport-Security "max-age=31536000"
   # Pagine sempre fresche; script e stili hanno "?v=" e possono restare in cache; i caratteri della mappa cambiano di rado.
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
